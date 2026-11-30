@@ -10,7 +10,7 @@ export default function RoomAccess() {
   const [inviteCode, setInviteCode] = useState("");
   const [roomId, setRoomId] = useState("");
   const [loading, setLoading] = useState(false);
-    const [message, setMessage] = useState("");
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
     const savedRoomId = localStorage.getItem("couple_room_id");
