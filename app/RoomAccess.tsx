@@ -10,14 +10,15 @@ export default function RoomAccess() {
   const [inviteCode, setInviteCode] = useState("");
   const [roomId, setRoomId] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
-  useEffect(() => {
-  const savedRoomId = localStorage.getItem("couple_room_id");
+    const [message, setMessage] = useState("");
 
-  if (savedRoomId) {
-    setRoomId(savedRoomId);
-  }
-}, []);
+  useEffect(() => {
+    const savedRoomId = localStorage.getItem("couple_room_id");
+
+    if (savedRoomId) {
+      setRoomId(savedRoomId);
+    }
+  }, []);
 
   async function handleCreate() {
     if (!name.trim()) {
