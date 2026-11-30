@@ -25,6 +25,31 @@ const meals = [
 ];
 
 export default function Home() {
+    const startDate = new Date(2023, 4, 21);
+  const today = new Date();
+
+  let years = today.getFullYear() - startDate.getFullYear();
+  let months = today.getMonth() - startDate.getMonth();
+  let days = today.getDate() - startDate.getDate();
+
+  if (days < 0) {
+    months--;
+    days += new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      0
+    ).getDate();
+  }
+
+  if (months < 0) {
+    years--;
+    months += 12;
+  }
+
+  const totalDays = Math.floor(
+    (Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) -
+      Date.UTC(2023, 4, 21)) / 86400000
+  );
   const [meal, setMeal] = useState("Що сьогодні приготуємо?");
   const [active, setActive] = useState("Головна");
 
@@ -73,7 +98,9 @@ export default function Home() {
           </div>
         </section>
 
-       <RoomAccess /> <h2 style={{ fontSize: 20, marginBottom: 14 }}>
+       <RoomAccess />
+
+<h2 style={{ fontSize: 20, marginBottom: 14 }}>
           Наш спільний простір ✨
         </h2>
 
