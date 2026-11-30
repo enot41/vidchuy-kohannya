@@ -87,6 +87,30 @@ export default function Home() {
             Кожен день разом — особливий
           </p>
           <div style={{
+  marginTop: 20,
+  display: "flex",
+  justifyContent: "center",
+  gap: 12,
+  flexWrap: "wrap"
+}}>
+  <div>
+    <strong style={{ fontSize: 30 }}>{years}</strong>
+    <div>років</div>
+  </div>
+  <div>
+    <strong style={{ fontSize: 30 }}>{months}</strong>
+    <div>місяців</div>
+  </div>
+  <div>
+    <strong style={{ fontSize: 30 }}>{days}</strong>
+    <div>днів</div>
+  </div>
+</div>
+
+<p style={{ color: "#725e7d", fontWeight: "bold" }}>
+  ❤️ Разом уже {totalDays} днів!
+</p>
+          <div style={{
             marginTop: 17,
             background: "#ffffffa8",
             padding: 12,
