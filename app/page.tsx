@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import RoomAccess from "./RoomAccess";
 
 const sections = [
   { icon: "💌", title: "Наші бажання", desc: "Мрії та подарунки" },
@@ -72,7 +73,7 @@ export default function Home() {
           </div>
         </section>
 
-        <h2 style={{ fontSize: 20, marginBottom: 14 }}>
+       <RoomAccess /> <h2 style={{ fontSize: 20, marginBottom: 14 }}>
           Наш спільний простір ✨
         </h2>
 
