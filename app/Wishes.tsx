@@ -77,10 +77,13 @@ export default function Wishes() {
       await deleteWish(id);
       await loadWishes(roomId);
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Не вдалося видалити бажання"
-      );
-    }
+  const message =
+    error instanceof Error
+      ? error.message
+      : (error as { message?: string })?.message;
+
+  setMessage(message || "Невідома помилка");
+}
   }
 
   return (
