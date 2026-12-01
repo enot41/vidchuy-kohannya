@@ -7,6 +7,7 @@ import Wishes from "./Wishes";
 import Chores from "./Chores";
 import Expenses from "./Expenses";
 import Events from "./Events";
+import DateIdeas from "./DateIdeas";
 
 const sections = [
   { icon: "💌", title: "Наші бажання", desc: "Мрії та подарунки" },
@@ -131,6 +132,7 @@ export default function Home() {
 <Chores />
 <Expenses />
 <Events />
+<DateIdeas />     
 
 <h2 style={{ fontSize: 20, marginBottom: 14 }}>
           Наш спільний простір ✨
