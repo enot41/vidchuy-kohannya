@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createRoom, joinRoom } from "../lib/rooms";
+import { createRoom, joinRoom, getMyRoom } from "../lib/rooms";
 
 export default function RoomAccess() {
   const [name, setName] = useState("");
