@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -7,7 +8,10 @@ import {
   saveMyProfile,
 } from "../lib/profiles";
 
-const avatars = ["🥰", "😍", "🐻", "🐼", "🐱", "🐰", "🦊", "🐸", "🌸", "💜"];
+const avatars = [
+  "🥰", "😍", "🐻", "🐼", "🐱",
+  "🐰", "🦊", "🐸", "🌸", "💜",
+];
 
 export default function Profile() {
   const [name, setName] = useState("");
@@ -25,8 +29,17 @@ export default function Profile() {
           setAvatar(profile.avatar_url || "🥰");
         }
       } catch (error) {
+        const err = error as {
+          message?: string;
+          details?: string;
+          hint?: string;
+          code?: string;
+        };
+
         setMessage(
-          error instanceof Error ? error.message : "Помилка завантаження"
+          [err.message, err.details, err.hint, err.code]
+            .filter(Boolean)
+            .join(" | ") || "Помилка завантаження профілю"
         );
       }
     }
@@ -48,8 +61,17 @@ export default function Profile() {
 
       setMessage("Профіль збережено! 🥰");
     } catch (error) {
+      const err = error as {
+        message?: string;
+        details?: string;
+        hint?: string;
+        code?: string;
+      };
+
       setMessage(
-        error instanceof Error ? error.message : "Не вдалося зберегти профіль"
+        [err.message, err.details, err.hint, err.code]
+          .filter(Boolean)
+          .join(" | ") || "Невідома помилка"
       );
     } finally {
       setLoading(false);
@@ -77,7 +99,9 @@ export default function Profile() {
         <div style={{ fontSize: 64 }}>{avatar}</div>
       </div>
 
-      <p style={{ color: "#927f9d" }}>Обери свою аватарку:</p>
+      <p style={{ color: "#927f9d" }}>
+        Обери свою аватарку:
+      </p>
 
       <div
         style={{
@@ -90,13 +114,18 @@ export default function Profile() {
         {avatars.map((item) => (
           <button
             key={item}
+            type="button"
             onClick={() => setAvatar(item)}
             style={{
               fontSize: 27,
               padding: 8,
               borderRadius: 12,
-              border: avatar === item ? "2px solid #a981c3" : "1px solid #eee",
-              background: avatar === item ? "#f5eaff" : "#fff",
+              border:
+                avatar === item
+                  ? "2px solid #a981c3"
+                  : "1px solid #eee",
+              background:
+                avatar === item ? "#f5eaff" : "#fff",
             }}
           >
             {item}
@@ -130,6 +159,7 @@ export default function Profile() {
       />
 
       <button
+        type="button"
         onClick={handleSave}
         disabled={loading || !name.trim()}
         style={{
@@ -147,7 +177,15 @@ export default function Profile() {
       </button>
 
       {message && (
-        <p style={{ textAlign: "center", overflowWrap: "anywhere" }}>
+        <p
+          style={{
+            textAlign: "center",
+            overflowWrap: "anywhere",
+            color: message.includes("збережено")
+              ? "#38865b"
+              : "#b44b5b",
+          }}
+        >
           {message}
         </p>
       )}
