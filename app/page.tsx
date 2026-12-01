@@ -6,6 +6,7 @@ import RoomAccess from "./RoomAccess";
 import Wishes from "./Wishes";
 import Chores from "./Chores";
 import Expenses from "./Expenses";
+import Events from "./Events";
 
 const sections = [
   { icon: "💌", title: "Наші бажання", desc: "Мрії та подарунки" },
@@ -128,7 +129,8 @@ export default function Home() {
        <RoomAccess />
 <Wishes />
 <Chores />
-<Expenses />       
+<Expenses />
+<Events />
 
 <h2 style={{ fontSize: 20, marginBottom: 14 }}>
           Наш спільний простір ✨
