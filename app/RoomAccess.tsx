@@ -13,12 +13,28 @@ export default function RoomAccess() {
   const [message, setMessage] = useState("");
 
   useEffect(() => {
-    const savedRoomId = localStorage.getItem("couple_room_id");
+  async function restoreRoom() {
+    try {
+      const savedRoomId = localStorage.getItem("couple_room_id");
 
-    if (savedRoomId) {
-      setRoomId(savedRoomId);
+      if (savedRoomId) {
+        setRoomId(savedRoomId);
+        return;
+      }
+
+      const roomId = await getMyRoom();
+
+      if (roomId) {
+        setRoomId(roomId);
+        localStorage.setItem("couple_room_id", roomId);
+      }
+    } catch (error) {
+      console.error("Помилка відновлення кімнати:", error);
     }
-  }, []);
+  }
+
+  restoreRoom();
+}, []);
 
   async function handleCreate() {
     if (!name.trim()) {
