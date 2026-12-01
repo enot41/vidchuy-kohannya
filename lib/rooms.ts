@@ -1,6 +1,26 @@
 
+
 import { supabase } from "./supabase";
 import { ensureAnonymousUser } from "./auth";
+
+export async function getMyRoom() {
+  const user = await ensureAnonymousUser();
+
+  const { data, error } = await supabase
+    .from("room_members")
+    .select("room_id")
+    .eq("user_id", user.id)
+    .order("joined_at", { ascending: false })
+    .limit(1);
+
+  if (error) throw error;
+
+  if (!data || data.length === 0) {
+    return null;
+  }
+
+  return data[0].room_id;
+}
 
 export async function createRoom(name: string) {
   await ensureAnonymousUser();
@@ -34,3 +54,4 @@ export async function joinRoom(code: string) {
 
   return data;
 }
+
