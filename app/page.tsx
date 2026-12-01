@@ -10,6 +10,7 @@ import Events from "./Events";
 import DateIdeas from "./DateIdeas";
 import Shopping from "./Shopping";
 import Reminders from "./Reminders";
+import Profile from "./Profile";
 
 const sections = [
   { icon: "💌", title: "Наші бажання", desc: "Мрії та подарунки" },
@@ -137,6 +138,7 @@ export default function Home() {
 <DateIdeas />
 <Shopping /> 
 <Reminders />
+<Profile />
 
 <h2 style={{ fontSize: 20, marginBottom: 14 }}>
           Наш спільний простір ✨
