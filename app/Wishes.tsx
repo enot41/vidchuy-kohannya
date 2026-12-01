@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -27,9 +28,12 @@ export default function Wishes() {
       const data = await getWishes(id);
       setWishes(data as Wish[]);
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Помилка завантаження"
-      );
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : (error as { message?: string })?.message;
+
+      setMessage(errorMessage || "Помилка завантаження бажань");
     }
   }
 
@@ -50,12 +54,17 @@ export default function Wishes() {
       setMessage("");
 
       await addWish(roomId, title);
+
       setTitle("");
+
       await loadWishes(roomId);
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Не вдалося додати бажання"
-      );
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : (error as { message?: string })?.message;
+
+      setMessage(errorMessage || "Невідома помилка додавання");
     } finally {
       setLoading(false);
     }
@@ -63,39 +72,50 @@ export default function Wishes() {
 
   async function handleToggle(wish: Wish) {
     try {
+      setMessage("");
+
       await toggleWish(wish.id, wish.is_done);
       await loadWishes(roomId);
     } catch (error) {
-      setMessage(
-        error instanceof Error ? error.message : "Не вдалося оновити бажання"
-      );
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : (error as { message?: string })?.message;
+
+      setMessage(errorMessage || "Не вдалося оновити бажання");
     }
   }
 
   async function handleDelete(id: string) {
     try {
+      setMessage("");
+
       await deleteWish(id);
       await loadWishes(roomId);
     } catch (error) {
-  const message =
-    error instanceof Error
-      ? error.message
-      : (error as { message?: string })?.message;
+      const errorMessage =
+        error instanceof Error
+          ? error.message
+          : (error as { message?: string })?.message;
 
-  setMessage(message || "Невідома помилка");
-}
+      setMessage(errorMessage || "Не вдалося видалити бажання");
+    }
   }
 
   return (
-    <section style={{
-      background: "#fff",
-      border: "1px solid #eee3f3",
-      borderRadius: 22,
-      padding: 20,
-      marginTop: 23,
-      color: "#493c53"
-    }}>
-      <h2 style={{ textAlign: "center" }}>💌 Наші бажання</h2>
+    <section
+      style={{
+        background: "#fff",
+        border: "1px solid #eee3f3",
+        borderRadius: 22,
+        padding: 20,
+        marginTop: 23,
+        color: "#493c53",
+      }}
+    >
+      <h2 style={{ textAlign: "center" }}>
+        💌 Наші бажання
+      </h2>
 
       <p style={{ textAlign: "center", color: "#927f9d" }}>
         Маленькі мрії, які ми здійснимо разом ❤️
@@ -110,13 +130,13 @@ export default function Wishes() {
           boxSizing: "border-box",
           padding: 13,
           borderRadius: 12,
-          border: "1px solid #ddd"
+          border: "1px solid #ddd",
         }}
       />
 
       <button
         onClick={handleAdd}
-        disabled={loading || !roomId}
+        disabled={loading || !roomId || !title.trim()}
         style={{
           width: "100%",
           marginTop: 10,
@@ -125,14 +145,20 @@ export default function Wishes() {
           borderRadius: 12,
           background: "#a981c3",
           color: "white",
-          fontWeight: "bold"
+          fontWeight: "bold",
         }}
       >
         {loading ? "Зачекайте..." : "💜 Додати бажання"}
       </button>
 
       {message && (
-        <p style={{ textAlign: "center", overflowWrap: "anywhere" }}>
+        <p
+          style={{
+            textAlign: "center",
+            overflowWrap: "anywhere",
+            color: "#b34b66",
+          }}
+        >
           {message}
         </p>
       )}
@@ -153,7 +179,7 @@ export default function Wishes() {
             padding: 12,
             marginTop: 12,
             borderRadius: 14,
-            background: "#fbf7ff"
+            background: "#fbf7ff",
           }}
         >
           <input
@@ -162,11 +188,15 @@ export default function Wishes() {
             onChange={() => handleToggle(wish)}
           />
 
-          <span style={{
-            flex: 1,
-            textDecoration: wish.is_done ? "line-through" : "none",
-            color: wish.is_done ? "#a18da9" : "#493c53"
-          }}>
+          <span
+            style={{
+              flex: 1,
+              textDecoration: wish.is_done
+                ? "line-through"
+                : "none",
+              color: wish.is_done ? "#a18da9" : "#493c53",
+            }}
+          >
             {wish.title}
           </span>
 
@@ -175,7 +205,7 @@ export default function Wishes() {
             style={{
               border: 0,
               background: "transparent",
-              fontSize: 18
+              fontSize: 18,
             }}
           >
             🗑️
@@ -191,3 +221,4 @@ export default function Wishes() {
     </section>
   );
 }
+
