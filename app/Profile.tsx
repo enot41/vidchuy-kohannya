@@ -1,11 +1,13 @@
 
 
+
 "use client";
 
 import { useEffect, useState } from "react";
 import {
   getMyProfile,
   saveMyProfile,
+  getRoomProfiles,
 } from "../lib/profiles";
 
 const avatars = [
@@ -13,14 +15,30 @@ const avatars = [
   "🐰", "🦊", "🐸", "🌸", "💜",
 ];
 
+type ProfileData = {
+  id: string;
+  display_name: string;
+  avatar_url: string | null;
+};
+
 export default function Profile() {
   const [name, setName] = useState("");
   const [avatar, setAvatar] = useState("🥰");
+  const [profiles, setProfiles] = useState<ProfileData[]>([]);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
 
+  async function loadProfiles() {
+    const roomId = localStorage.getItem("couple_room_id");
+
+    if (!roomId) return;
+
+    const data = await getRoomProfiles(roomId);
+    setProfiles(data || []);
+  }
+
   useEffect(() => {
-    async function loadProfile() {
+    async function load() {
       try {
         const profile = await getMyProfile();
 
@@ -28,23 +46,15 @@ export default function Profile() {
           setName(profile.display_name || "");
           setAvatar(profile.avatar_url || "🥰");
         }
-      } catch (error) {
-        const err = error as {
-          message?: string;
-          details?: string;
-          hint?: string;
-          code?: string;
-        };
 
-        setMessage(
-          [err.message, err.details, err.hint, err.code]
-            .filter(Boolean)
-            .join(" | ") || "Помилка завантаження профілю"
-        );
+        await loadProfiles();
+      } catch (error) {
+        const err = error as { message?: string };
+        setMessage(err.message || "Помилка завантаження профілю");
       }
     }
 
-    loadProfile();
+    load();
   }, []);
 
   async function handleSave() {
@@ -58,6 +68,7 @@ export default function Profile() {
       setMessage("");
 
       await saveMyProfile(name, avatar);
+      await loadProfiles();
 
       setMessage("Профіль збережено! 🥰");
     } catch (error) {
@@ -89,11 +100,63 @@ export default function Profile() {
         color: "#493c53",
       }}
     >
-      <h2 style={{ textAlign: "center" }}>👤 Мій профіль</h2>
+      <h2 style={{ textAlign: "center" }}>
+        👤 Наші профілі
+      </h2>
 
       <p style={{ textAlign: "center", color: "#927f9d" }}>
-        Розкажи трохи про себе 💜
+        Наш маленький світ на двох 💜
       </p>
+
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap: 15,
+          margin: "20px 0",
+        }}
+      >
+        {profiles.map((profile) => (
+          <div
+            key={profile.id}
+            style={{
+              background: "#faf5ff",
+              borderRadius: 18,
+              padding: 16,
+              minWidth: 105,
+              textAlign: "center",
+            }}
+          >
+            <div style={{ fontSize: 48 }}>
+              {profile.avatar_url || "🥰"}
+            </div>
+            <strong>{profile.display_name}</strong>
+          </div>
+        ))}
+
+        {profiles.length < 2 && (
+          <div
+            style={{
+              background: "#faf5ff",
+              borderRadius: 18,
+              padding: 16,
+              minWidth: 105,
+              textAlign: "center",
+              color: "#aa96b7",
+            }}
+          >
+            <div style={{ fontSize: 48 }}>💗</div>
+            <span>Тут буде друга половинка</span>
+          </div>
+        )}
+      </div>
+
+      <hr style={{ border: 0, borderTop: "1px solid #eee3f3" }} />
+
+      <h3 style={{ textAlign: "center" }}>
+        Налаштування мого профілю
+      </h3>
 
       <div style={{ textAlign: "center", margin: "20px 0" }}>
         <div style={{ fontSize: 64 }}>{avatar}</div>
@@ -192,3 +255,4 @@ export default function Profile() {
     </section>
   );
 }
+
